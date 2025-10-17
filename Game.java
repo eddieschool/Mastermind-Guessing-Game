@@ -9,10 +9,11 @@ import java.util.Scanner;
  */
 public class Game
 {
-    private Scanner scan; 
-    private int numGuesses; 
-    private int numRoundsWon;
-    private boolean quitGame; 
+    //class instance variables 
+    private Scanner scan; //scanner 
+    private int numGuesses; // guesses within the won rounds 
+    private int numRoundsWon; //number of rounds won 
+    private boolean quitGame; //checking if the player quits or not 
 
     /**
      * Constructor for the Game class
@@ -37,6 +38,9 @@ public class Game
         quitGame = false; 
     }
     
+    /**
+     * Getter for the quitGame boolean 
+     */
     public boolean getQuitGame()
     {
         return quitGame;
@@ -104,8 +108,10 @@ public class Game
     
     public void play()
     {
+        //Loops the game until player quits 
         while (!quitGame)
         {
+            //Create and play new round (same as before):
             Round round = new Round(scan); 
             round.play();
             
@@ -114,7 +120,7 @@ public class Game
                 numGuesses = numGuesses + round.getNumGuesses();
                 numRoundsWon = numRoundsWon + 1; 
             }
-            playAgain();
+            playAgain(); //prompts player to play again 
         }
         //Display summary 
         System.out.println("You quit the game"); 
