@@ -5,7 +5,7 @@ import java.util.Scanner;
  * game. 
  *
  * @Eddie 
- * @C-Level 
+ * @A-Level 
  */
 public class Game
 {

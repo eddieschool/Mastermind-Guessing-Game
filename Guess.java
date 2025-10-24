@@ -21,17 +21,44 @@ public class Guess
         {
             return true; 
         }
-        if (g >= 10000 && g <= 99999) //for all 5 digit numbers (can't do 00000) 
-        {
-            return true; 
-        }
-        else 
+        if (g < 10000 || g > 99999) //check if g is 5 digits 
         {
             System.out.println("Error - guess must be 5 digits");
             return false; 
         }
+        if (!hasUniqueDigits(g))
+        {
+            System.out.println("Error - guess must have unique digits");
+            return false; 
+        }
+        return true; 
     }
     
+    /**
+     * Checks if the number has unique digits (no repitition) 
+     */
+    public static boolean hasUniqueDigits(int num) 
+    {
+        String numStr = Integer.toString(num); //conver to string 
+        
+        //check each digit 
+        for(int i = 0; i < numStr.length(); i++)
+        {
+            String currentDigit = numStr.substring(i, i + 1); 
+            
+            //check if digit appears anywhere else in the number 
+            for (int j = i + 1; j < numStr.length(); j++)
+            {
+                String compareDigit = numStr.substring(j, j + 1); 
+                
+                if (currentDigit.equals(compareDigit))
+                {
+                    return false; //this means a duplicate was found 
+                }
+            }
+        }
+        return true; 
+    }
     /**
      * Counts the nmber of digits that are correct within the guess 
      */

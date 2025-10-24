@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.Random;
 
 /**
  * The Round class is representative of a round within the game of Mastermind
@@ -25,11 +26,32 @@ public class Round
     public Round(Scanner s)
     {
         // initialise instance variables
-        secret = 12345; 
+        secret = generateSecret(); 
         numGuesses = 0; 
         win = false; 
         quit = false; 
         scan = s; 
+    }
+    
+    /** 
+     * Generates the secret number that is 5 digits that are all unique 
+     * The first digit cannot be 0 so it's between 10000 and 99999
+     */
+    
+    private int generateSecret()
+    {
+        Random rand = new Random(); 
+        int secretNum = 0; 
+        boolean uniqueDigits = false; 
+        
+        //keep generating numbers until a unique one is created
+        while (!uniqueDigits) 
+        {
+            //generate the number (10000-99999)
+            secretNum = rand.nextInt(90000) + 10000;
+            uniqueDigits = Guess.hasUniqueDigits(secretNum); 
+        }
+        return secretNum;
     }
 
     /**
